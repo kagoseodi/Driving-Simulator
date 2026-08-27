@@ -1,0 +1,20 @@
+export type InputState = { forward: boolean; back: boolean; left: boolean; right: boolean; drift: boolean; boost: boolean };
+export type WorldPoint = { x: number; y: number };
+export type PlayerState = WorldPoint & { angle: number; speed: number; boost: number; drifting: boolean; airtime: number; nearMisses: number };
+export type TrafficCar = WorldPoint & { angle: number; speed: number; lane: number; color: string; hit: number };
+export type Rival = WorldPoint & { angle: number; speed: number; progress: number; color: string; name: string };
+export type GameState = {
+  player: PlayerState;
+  traffic: TrafficCar[];
+  rivals: Rival[];
+  progress: number;
+  raceActive: boolean;
+  raceStartedAt: number;
+  elapsed: number;
+  distance: number;
+  status: 'ready' | 'racing' | 'finished' | 'paused';
+  combo: number;
+  comboText: string;
+  flash: number;
+  camera: WorldPoint;
+};
